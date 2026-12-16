@@ -36,10 +36,14 @@
     mount.prepend(el);
   }
 
+  // Master switch, controlled by the popup. Defaults to on so the feed never flashes
+  // before the stored value loads.
+  let enabled = true;
+
   function apply() {
     const root = document.documentElement;
     if (!root) return;
-    const want = isFeedPath(location.pathname);
+    const want = enabled && isFeedPath(location.pathname);
     if (root.classList.contains(CLASS) !== want) {
       root.classList.toggle(CLASS, want);
     }
@@ -56,6 +60,17 @@
       apply();
     });
   }
+
+  chrome.storage.local.get({ enabled: true }, (v) => {
+    enabled = v.enabled !== false;
+    apply();
+  });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes.enabled) {
+      enabled = changes.enabled.newValue !== false;
+      apply();
+    }
+  });
 
   apply();
   // SPA navigation swaps page content, so DOM mutations are our "URL may have changed" signal.
