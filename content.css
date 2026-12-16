@@ -1,0 +1,29 @@
+/*
+ * LinkedIn Feed Filter: hide rules.
+ * Every rule is scoped to html.lf-hide-feed, which content.js sets only on /feed.
+ * Selectors are documented in PLAN.md → "Selectors".
+ */
+
+/* Primary: the whole feed column (Start-a-post box, Sort bar, every post). */
+html.lf-hide-feed [data-testid="mainFeed"],
+/* Fallback: structural, in case the test id is renamed. */
+html.lf-hide-feed main section[aria-label="Primary content"] > [role="list"],
+/* Fallback: previous LinkedIn UI (harmless if absent). */
+html.lf-hide-feed main .scaffold-finite-scroll,
+html.lf-hide-feed main [data-finite-scroll-hotkey-context="FEED"] {
+  display: none !important;
+}
+
+/* Placeholder shown in place of the feed (inserted by content.js). */
+#lf-feed-placeholder {
+  display: none;
+}
+html.lf-hide-feed #lf-feed-placeholder {
+  display: block;
+  padding: 24px 16px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 14px;
+  text-align: center;
+}
