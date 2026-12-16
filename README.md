@@ -1,5 +1,7 @@
 # LinkedIn Feed Filter
 
+![LinkedIn Feed Filter: before and after](docs/screenshot.png)
+
 A small Chrome extension (Manifest V3) that hides the LinkedIn **home feed**. The rest of LinkedIn keeps
 working: nav bar, messaging, notifications, jobs, profiles and the feed page's sidebars.
 
